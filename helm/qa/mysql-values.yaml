@@ -1,0 +1,25 @@
+# QA Environment Values - MySQL
+replicaCount: 1
+
+image:
+  repository: mysql
+  tag: "8.0.44"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 3306
+
+resources:
+  requests:
+    memory: "512Mi"
+    cpu: "250m"
+  limits:
+    memory: "1024Mi"
+    cpu: "1000m"
+
+env:
+  MYSQL_DATABASE: demo_qa
+  MYSQL_ROOT_PASSWORD: qaroot123
+  MYSQL_USER: qauser
+  MYSQL_PASSWORD: qapassword

@@ -1,0 +1,25 @@
+# Dev Environment Values - MySQL
+replicaCount: 1
+
+image:
+  repository: mysql
+  tag: "8.0.44"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 3306
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "100m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"
+
+env:
+  MYSQL_DATABASE: demo_dev
+  MYSQL_ROOT_PASSWORD: devroot123
+  MYSQL_USER: devuser
+  MYSQL_PASSWORD: devpassword

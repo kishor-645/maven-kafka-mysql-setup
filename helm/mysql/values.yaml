@@ -1,0 +1,49 @@
+replicaCount: 1
+
+image:
+  repository: mysql
+  tag: "8.0.44"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 3306
+  targetPort: 3306
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "100m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"
+
+persistence:
+  enabled: true
+  size: 10Gi
+
+env:
+  MYSQL_DATABASE: demo
+  MYSQL_ROOT_PASSWORD: root123
+  MYSQL_USER: appuser
+  MYSQL_PASSWORD: apppassword
+
+livenessProbe:
+  exec:
+    command:
+      - mysqladmin
+      - ping
+      - -h
+      - localhost
+  initialDelaySeconds: 30
+  periodSeconds: 10
+
+readinessProbe:
+  exec:
+    command:
+      - mysqladmin
+      - ping
+      - -h
+      - localhost
+  initialDelaySeconds: 5
+  periodSeconds: 10

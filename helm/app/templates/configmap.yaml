@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-app-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: sample-app
+    release: {{ .Release.Name }}
+data:
+  KAFKA_TOPIC: "events"
+  LOG_LEVEL: "INFO"

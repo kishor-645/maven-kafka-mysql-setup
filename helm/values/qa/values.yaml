@@ -1,0 +1,22 @@
+# QA Environment Values
+# Deploy all components: ./deploy.sh qa
+
+# MySQL Configuration
+mysql:
+  database: demo_qa
+  user: qauser
+  rootPassword: qaroot123
+  dbPassword: qapassword
+
+# Kafka Configuration
+kafka:
+  brokers: 1
+  logRetention: 168
+
+# App Configuration
+app:
+  dbUrl: "jdbc:mysql://mysql:3306/demo_qa"
+  dbUser: "qauser"
+  dbPassword: "qapassword"
+  kafkaServers: "kafka:9092"
+  replicas: 2

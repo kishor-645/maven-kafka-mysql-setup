@@ -1,0 +1,22 @@
+# Development Environment Values
+# Deploy all components: ./deploy.sh dev
+
+# MySQL Configuration
+mysql:
+  database: demo_dev
+  user: devuser
+  rootPassword: devroot123
+  dbPassword: devpassword
+
+# Kafka Configuration
+kafka:
+  brokers: 1
+  logRetention: 24
+
+# App Configuration
+app:
+  dbUrl: "jdbc:mysql://mysql:3306/demo_dev"
+  dbUser: "devuser"
+  dbPassword: "devpassword"
+  kafkaServers: "kafka:9092"
+  replicas: 1
